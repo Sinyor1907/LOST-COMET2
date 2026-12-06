@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYDESART — LOST COMETS | Official Website</title>
+  <style>
+    :root {
+      --bg: #070913;
+      --card: #0f1426;
+      --card-hover: #151c36;
+      --accent: #00e5ff;
+      --accent-secondary: #7c3aed;
+      --accent-hover: #00b8d4;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 35%, rgba(0, 229, 255, 0.1) 0%, transparent 40%);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 9, 19, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav a {
+      margin-left: 26px;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero / Studio Intro */
+    .hero {
+      padding: 95px 8% 75px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 229, 255, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .hero .tagline {
+      font-size: 1.35rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 16px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .motto {
+      font-style: italic;
+      color: #cbd5e1 !important;
+      font-weight: 500;
+      margin-bottom: 34px !important;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: 0.25s;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #050a14;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 75px 8%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.1rem;
+      margin-bottom: 10px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+    }
+
+    /* Studio About Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 14px;
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      border-color: rgba(0, 229, 255, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Game Showcase */
+    .game-highlight {
+      background: linear-gradient(145deg, #0f162c, #0a0e1c);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px;
+      margin-bottom: 45px;
+    }
+
+    .game-banner {
+      width: 100%;
+      max-height: 440px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 28px;
+      display: block;
+    }
+
+    .game-desc p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+    }
+
+    .game-quote {
+      color: var(--text) !important;
+      font-weight: 600;
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+      margin-top: 18px;
+    }
+
+    /* Features Checklist */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 25px;
+    }
+
+    .feature-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.96rem;
+      color: #e2e8f0;
+      transition: 0.2s;
+    }
+
+    .feature-item:hover {
+      border-color: var(--accent);
+    }
+
+    .feature-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    /* Gallery */
+    .gallery img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: 0.25s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+      border-color: var(--accent);
+    }
+
+    /* Status & Details */
+    .status-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .info-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .info-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    .info-list strong {
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 8%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        display: none;
+      }
+      .hero {
+        padding: 65px 6% 55px;
+      }
+      .game-highlight {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="logo">CYDESART</div>
+    <nav>
+      <a href="#studio">About Studio</a>
+      <a href="#game">LOST COMETS</a>
+      <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#status">Development</a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <span class="badge">Independent Game Development Studio • Azerbaijan</span>
+    <h1>CYDESART</h1>
+    <div class="tagline">Beyond the Game.</div>
+    <p>
+      An independent game development studio founded in Azerbaijan in 2026. We create immersive gaming experiences by combining creativity, technology, and art. Our mission is to build original worlds that inspire curiosity, challenge players, and turn imagination into interactive experiences.
+    </p>
+    <p class="motto">"Where Code Meets Art."</p>
+
+    <div class="btn-group">
+      <a href="#game" class="btn btn-primary">Explore LOST COMETS</a>
+      <a href="#studio" class="btn btn-secondary">About Us</a>
+    </div>
+  </div>
+
+  <!-- ABOUT THE STUDIO -->
+  <section id="studio">
+    <h2 class="section-title">About CYDESART</h2>
+    <p class="section-sub">Founded by Sa1 and Sinyor in 2026</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Who We Are</h3>
+        <p>
+          CYDESART is an independent game development studio founded by Sa1 and Sinyor in 2026. Based in Azerbaijan, our studio is driven by a shared passion for gaming, innovation, technology, and creative design.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Our Vision</h3>
+        <p>
+          Our vision is to develop distinctive, accessible, and engaging games for players around the world. Our journey begins with LOST COMETS, our first mobile game.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Our Philosophy</h3>
+        <p>
+          We believe games are more than entertainment. They are experiences that connect imagination, emotion, and technology.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED GAME: LOST COMETS -->
+  <section id="game">
+    <h2 class="section-title">LOST COMETS</h2>
+    <p class="section-sub">Survive the Orbit. Discover the Unknown.</p>
+
+    <div class="game-highlight">
+      <!-- Şəkil əlavə etdikdə repo-ya banner.jpg yükləyin -->
+      <img src="banner.jpg" alt="LOST COMETS Banner" class="game-banner" onerror="this.style.display='none'" />
+
+      <div class="game-desc">
+        <p>
+          <strong>LOST COMETS</strong> is a space-themed arcade survival game developed by CYDESART.
+        </p>
+        <p>
+          Navigate through dangerous cosmic environments, dodge asteroids, battle enemy spacecraft, complete space missions, and uncover the mysteries of the universe.
+        </p>
+        <p>
+          Collect coins, unlock unique spaceships and planets, discover rare cosmic objects, and challenge yourself to achieve the highest score.
+        </p>
+        <p class="game-quote">
+          Every orbit brings a new challenge. Every discovery takes you further into the unknown.
+        </p>
+      </div>
+    </div>
+
+    <!-- KEY FEATURES -->
+    <div id="features">
+      <h3 style="font-size: 1.5rem; margin-bottom: 8px; text-align: center;">Key Features</h3>
+      <p style="text-align: center; color: var(--muted); margin-bottom: 24px;">Everything waiting for you in orbit</p>
+
+      <div class="features-grid">
+        <div class="feature-item"><span class="feature-dot"></span>Fast-paced orbital survival gameplay</div>
+        <div class="feature-item"><span class="feature-dot"></span>Unique spaceships with special abilities</div>
+        <div class="feature-item"><span class="feature-dot"></span>Customizable planets and engine trails</div>
+        <div class="feature-item"><span class="feature-dot"></span>Laser and missile combat</div>
+        <div class="feature-item"><span class="feature-dot"></span>Satellite repair missions</div>
+        <div class="feature-item"><span class="feature-dot"></span>Space station defense</div>
+        <div class="feature-item"><span class="feature-dot"></span>Astronaut rescue missions</div>
+        <div class="feature-item"><span class="feature-dot"></span>Challenging boss battles</div>
+        <div class="feature-item"><span class="feature-dot"></span>20 collectible cosmic discoveries</div>
+        <div class="feature-item"><span class="feature-dot"></span>Achievements and progression system</div>
+        <div class="feature-item"><span class="feature-dot"></span>Daily and weekly challenges</div>
+        <div class="feature-item"><span class="feature-dot"></span>Original soundtrack</div>
+        <div class="feature-item"><span class="feature-dot"></span>Adjustable graphics settings</div>
+        <div class="feature-item"><span class="feature-dot"></span>Offline gameplay</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2 class="section-title">Gameplay Screenshots</h2>
+    <p class="section-sub">In-game footage from Android testing</p>
+
+    <div class="grid-3 gallery">
+      <!-- Şəkilləri repo-ya screen1.jpg, screen2.jpg, screen3.jpg adı ilə yükləyin -->
+      <img src="screen1.jpg" alt="LOST COMETS Gameplay 1" />
+      <img src="screen2.jpg" alt="LOST COMETS Gameplay 2" />
+      <img src="screen3.jpg" alt="LOST COMETS Gameplay 3" />
+    </div>
+  </section>
+
+  <!-- DEVELOPMENT STATUS -->
+  <section id="status">
+    <div class="grid-2">
+      <div class="card">
+        <span class="status-badge">Currently in Development</span>
+        <h3>Android Testing Phase</h3>
+        <p style="margin-bottom: 12px;">
+          LOST COMETS has successfully entered Android testing. We are actively improving performance, gameplay balance, audio quality, and the overall player experience.
+        </p>
+        <p>
+          More features, content, and improvements are planned for future updates.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Game Information</h3>
+        <ul class="info-list">
+          <li><span>Platform</span><strong>Android</strong></li>
+          <li><span>Developer</span><strong>CYDESART</strong></li>
+          <li><span>Founders</span><strong>Sa1 &amp; Sinyor</strong></li>
+          <li><span>Origin</span><strong>Azerbaijan</strong></li>
+          <li><span>Release Date</span><strong>To Be Announced</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <span>CYDESART</span> — Beyond the Game. Where Code Meets Art.</p>
+  </footer>
+
+</body>
+</html>
+
